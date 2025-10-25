@@ -1,0 +1,333 @@
+{
+  "entities": {
+    "Client": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Client",
+      "type": "object",
+      "description": "Represents a client of the IT service company.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the client."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the client."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the client.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number of the client."
+        },
+        "address": {
+          "type": "string",
+          "description": "Address of the client."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
+    "Employee": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Employee",
+      "type": "object",
+      "description": "Represents an employee of the IT service company.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the employee."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the employee."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the employee."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the employee.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Phone number of the employee."
+        },
+        "department": {
+          "type": "string",
+          "description": "Department the employee belongs to."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email"
+      ]
+    },
+    "ServiceRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ServiceRequest",
+      "type": "object",
+      "description": "Represents a service request submitted by a client.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service request."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to Client. (Relationship: Client 1:N ServiceRequest)"
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Reference to Employee assigned to the request. (Relationship: Employee 1:N ServiceRequest)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the service request."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the service request (e.g., open, in progress, completed)."
+        },
+        "dateSubmitted": {
+          "type": "string",
+          "description": "Date and time the service request was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "clientId",
+        "description",
+        "status",
+        "dateSubmitted"
+      ]
+    },
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents a product or service offered by the company.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the product."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the product."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the product."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the product."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price"
+      ]
+    },
+    "Invoice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invoice",
+      "type": "object",
+      "description": "Represents an invoice for services rendered.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the invoice."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to Client. (Relationship: Client 1:N Invoice)"
+        },
+        "invoiceDate": {
+          "type": "string",
+          "description": "Date the invoice was issued.",
+          "format": "date-time"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Date the invoice is due.",
+          "format": "date-time"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Total amount of the invoice."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the invoice (e.g., sent, paid, overdue)."
+        }
+      },
+      "required": [
+        "id",
+        "clientId",
+        "invoiceDate",
+        "dueDate",
+        "amount",
+        "status"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user who can log in to the system.  This entity does NOT store authentication credentials.  It stores user profile information.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user.  This corresponds to the user ID from the authentication system (e.g., Firebase Auth)."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "First name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Last name of the user."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Reference to Employee. (Relationship: User 1:1 Employee).  If null, the user is not an employee."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to Client. (Relationship: User 1:1 Client). If null, the user is not a client."
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/clients/{clientId}",
+        "definition": {
+          "entityName": "Client",
+          "schema": {
+            "$ref": "#/backend/entities/Client"
+          },
+          "description": "Stores client information.",
+          "params": [
+            {
+              "name": "clientId",
+              "description": "Unique identifier for the client."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/employees/{employeeId}",
+        "definition": {
+          "entityName": "Employee",
+          "schema": {
+            "$ref": "#/backend/entities/Employee"
+          },
+          "description": "Stores employee information.",
+          "params": [
+            {
+              "name": "employeeId",
+              "description": "Unique identifier for the employee."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/service_requests/{serviceRequestId}",
+        "definition": {
+          "entityName": "ServiceRequest",
+          "schema": {
+            "$ref": "#/backend/entities/ServiceRequest"
+          },
+          "description": "Stores service requests. Includes denormalized 'clientId' for authorization independence.",
+          "params": [
+            {
+              "name": "serviceRequestId",
+              "description": "Unique identifier for the service request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/products/{productId}",
+        "definition": {
+          "entityName": "Product",
+          "schema": {
+            "$ref": "#/backend/entities/Product"
+          },
+          "description": "Stores product information.",
+          "params": [
+            {
+              "name": "productId",
+              "description": "Unique identifier for the product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/invoices/{invoiceId}",
+        "definition": {
+          "entityName": "Invoice",
+          "schema": {
+            "$ref": "#/backend/entities/Invoice"
+          },
+          "description": "Stores invoice information. Includes denormalized 'clientId' for authorization independence.",
+          "params": [
+            {
+              "name": "invoiceId",
+              "description": "Unique identifier for the invoice."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information.  'userId' corresponds to the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user (Firebase Auth UID)."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to manage clients, employees, service requests, products, invoices, and user profiles for the ServiceSphere application. It emphasizes authorization independence and clear access patterns, following the prescribed design principles. User data is stored separately from authentication data, which is managed by Firebase Authentication.\n\n*   **Clients:** `/clients/{clientId}`.  This stores client information. Security rules will likely allow only admins to `create`, `update`, and `delete` client data, while authenticated users may be able to `read`.\n*   **Employees:** `/employees/{employeeId}`.  This stores employee information. Similar to clients, this will be restricted to admin access for `create`, `update`, and `delete`, with authenticated users potentially having read access.\n*   **Products:** `/products/{productId}`.  This stores information about the products or services offered.  This collection allows for easy management of the e-commerce module.\n*   **Service Requests:** `/service_requests/{serviceRequestId}`. Service requests are associated with clients.  Security rules will ensure that only the associated client (or an admin) can read/write to a service request. To achieve authorization independence, the `clientId` is duplicated in the `ServiceRequest` document. This allows rules to validate that the requesting user's ID matches the `clientId` in the document without requiring a `get()` operation.  Admins will also have full access.\n*   **Invoices:** `/invoices/{invoiceId}`. Invoices are associated with clients.  Like service requests, security rules will ensure that only the associated client (or an admin) can read/write invoices.  The `clientId` is duplicated in the `Invoice` document for authorization independence.\n*   **Users:** `/users/{userId}`. This stores user profile data, separate from authentication information managed by Firebase Authentication. A user can only read/write their own profile, enforced by matching `request.auth.uid` with the `userId` path parameter.  Admins may also have read access to all user profiles.\n\nThis structure achieves Authorization Independence by denormalizing the `clientId` into the `ServiceRequest` and `Invoice` documents, removing the need for expensive and brittle `get()` calls in the security rules.  Structural Segregation is achieved by separating different data types (clients, employees, products, etc.) into their own collections with distinct security postures. Access Modeling is consistently applied, using path-based ownership for user profiles and denormalized ownership for service requests and invoices."
+  }
+}

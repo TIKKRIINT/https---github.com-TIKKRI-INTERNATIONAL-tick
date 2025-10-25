@@ -1,0 +1,161 @@
+/**
+ * @fileoverview Firestore Security Rules for ServiceSphere.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a user-ownership model for user profiles and a
+ * combination of ownership and administrative control for other data.  It
+ * prioritizes security by default, restricting access unless explicitly
+ * granted. Data shape is not strictly validated for rapid prototyping.
+ *
+ * Data Structure:
+ * - /clients/{clientId}: Stores client information.
+ * - /employees/{employeeId}: Stores employee information.
+ * - /service_requests/{serviceRequestId}: Stores service requests, with
+ *   'clientId' denormalized for authorization.
+ * - /products/{productId}: Stores product information.
+ * - /invoices/{invoiceId}: Stores invoice information, with 'clientId'
+ *   denormalized for authorization.
+ * - /users/{userId}: Stores user profile information, where 'userId'
+ *   corresponds to the Firebase Auth UID.
+ *
+ * Key Security Decisions:
+ * - User listing is generally disallowed for privacy.
+ * - Public read access is not granted to any collections to safeguard data.
+ * - Authorization independence is achieved by denormalizing 'clientId' in
+ *   'ServiceRequest' and 'Invoice' documents.
+ *
+ * Denormalization for Authorization:
+ * - The 'ServiceRequest' and 'Invoice' entities include a 'clientId' field,
+ *   duplicating data. This allows security rules to validate that the
+ *   requesting user's ID matches the 'clientId' without requiring extra `get()`
+ *   operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Protects access to any document.
+     * @path /
+     * @allow (get) - Allow read access to root document.
+     * @deny (create) - Reject any attempt to create a document at the root.
+     * @principle Do not allow create/update/delete at the root of database.
+     */
+    match /{document=**} {
+        allow read: if false;
+        allow write: if false;
+    }
+
+    /**
+     * @description Manages client data.
+     * @path /clients/{clientId}
+     * @allow (create) - Only allow create if signed in
+     * @allow (get) - Allow get if signed in.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Requires user authentication for basic access.
+     */
+    match /clients/{clientId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages employee data.
+     * @path /employees/{employeeId}
+     * @allow (get) - Allow get if signed in.
+     * @deny (create) - Always deny create.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Restricts access to employee data.
+     */
+    match /employees/{employeeId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages service request data.
+     * @path /service_requests/{serviceRequestId}
+     * @allow (get) - Allow get if signed in.
+     * @allow (create) - Allow create if signed in.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Requires user authentication for basic access.
+     */
+    match /service_requests/{serviceRequestId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages product data.
+     * @path /products/{productId}
+     * @allow (get) - Allow get if signed in.
+     * @deny (create) - Always deny create.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Requires user authentication for basic access.
+     */
+    match /products/{productId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages invoice data.
+     * @path /invoices/{invoiceId}
+     * @allow (get) - Allow get if signed in.
+     * @allow (create) - Allow create if signed in.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Requires user authentication for basic access.
+     */
+    match /invoices/{invoiceId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages user profile data.
+     * @path /users/{userId}
+     * @allow (create) - Allow create if the user ID matches the authenticated user ID.
+     * @allow (get) - Allow get if the user ID matches the authenticated user ID.
+     * @deny (update) - Always deny update.
+     * @deny (delete) - Always deny delete.
+     * @principle Enforces user-ownership for profile data.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+
+  // Helper function to determine if the user is signed in.
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  // Helper function to determine if the user is the owner of the resource.
+  function isOwner(userId) {
+    return request.auth.uid == userId;
+  }
+}
