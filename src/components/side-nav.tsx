@@ -50,7 +50,8 @@ import {
 } from "@/components/ui/collapsible"
 import { navLinks } from '@/lib/nav-links';
 import React from 'react';
-import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter } from './ui/sidebar';
+import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarGroup, SidebarGroupContent } from './ui/sidebar';
+import { ScrollArea } from './ui/scroll-area';
 
 
 export function SideNav() {
@@ -149,10 +150,12 @@ export function SideNav() {
           <Input placeholder="Search..." className="pl-9 bg-sidebar-accent border-sidebar-border focus:bg-sidebar-accent" />
         </div>
       </SidebarHeader>
-      <SidebarContent className="flex-grow">
-        <SidebarMenu>
-          {renderNavItems(navLinks)}
-        </SidebarMenu>
+      <SidebarContent>
+        <ScrollArea className="flex-grow">
+            <SidebarMenu>
+              {renderNavItems(navLinks)}
+            </SidebarMenu>
+        </ScrollArea>
       </SidebarContent>
       <SidebarFooter>
         <div className="p-2">
