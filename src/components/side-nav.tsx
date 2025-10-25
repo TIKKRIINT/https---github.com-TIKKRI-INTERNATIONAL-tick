@@ -10,33 +10,54 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import {
-  LayoutDashboard,
+  Home,
+  Briefcase,
   Users,
-  ShoppingCart,
   FileText,
   Headset,
-  Package2,
+  Package,
+  LineChart,
+  Settings,
+  CircleHelp,
+  LogOut,
+  AppWindow,
+  PlusCircle,
+  Search,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { Separator } from './ui/separator';
-import { useUser } from '@/firebase';
+import { useUser, useAuth } from '@/firebase';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { useRouter } from 'next/navigation';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/clients', icon: Users, label: 'Clients' },
-  { href: '/ecommerce', icon: ShoppingCart, label: 'E-commerce' },
-  { href: '/invoicing', icon: FileText, label: 'Invoicing' },
+  { href: '/dashboard', icon: Home, label: 'Home' },
+  { href: '/clients', icon: Users, label: 'Deals' },
+  { href: '/ecommerce', icon: Package, label: 'Products' },
+  { href: '/invoicing', icon: FileText, label: 'Invoices' },
   { href: '/support', icon: Headset, label: 'Support' },
+];
+
+const bottomNavItems = [
+  { href: '#', icon: Settings, label: 'Settings' },
+  { href: '#', icon: CircleHelp, label: 'Help' },
 ];
 
 export function SideNav() {
   const pathname = usePathname();
   const { user } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    auth.signOut();
+    router.push('/login');
+  }
 
   const getInitials = (name: string | null | undefined) => {
-    if (!name) return "JD";
+    if (!name) return "U";
     const names = name.split(' ');
     if (names.length > 1) {
       return names[0].charAt(0) + names[names.length - 1].charAt(0);
@@ -47,12 +68,21 @@ export function SideNav() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2 p-2">
-            <Package2 className="h-6 w-6 text-primary" />
-            <span className="text-lg font-semibold">ServiceSphere</span>
+        <div className="flex items-center justify-between p-2">
+          <div className="flex items-center gap-2">
+            <AppWindow className="h-6 w-6 text-primary" />
+            <span className="text-lg font-semibold">Modules</span>
+          </div>
+          <Button variant="ghost" size="icon" className="h-8 w-8">
+            <PlusCircle className="h-5 w-5"/>
+          </Button>
+        </div>
+        <div className="relative p-2">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Search..." className="pl-9 bg-sidebar-accent border-sidebar-border focus:bg-sidebar-accent" />
         </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="flex-grow">
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
@@ -70,16 +100,38 @@ export function SideNav() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <Separator className="my-2"/>
+      <SidebarContent>
+        <SidebarMenu>
+            {bottomNavItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith(item.href)}
+                    tooltip={item.label}
+                >
+                    <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                    </Link>
+                </SidebarMenuButton>
+                </SidebarMenuItem>
+            ))}
+            <SidebarMenuItem>
+                <SidebarMenuButton onClick={handleLogout} tooltip="Logout">
+                    <LogOut />
+                    <span>Logout</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarContent>
       <SidebarFooter>
          <div className="flex items-center gap-3 p-2">
-            <Avatar>
+            <Avatar className="h-8 w-8">
                 <AvatarImage src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"} alt="User Avatar" data-ai-hint="user avatar"/>
                 <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
                 <span className="font-semibold text-sm">{user?.displayName ?? 'John Doe'}</span>
-                <span className="text-xs text-muted-foreground">{user?.email ?? 'john.doe@example.com'}</span>
             </div>
          </div>
       </SidebarFooter>
