@@ -9,14 +9,14 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useAuth, useFirestore } from "@/firebase";
+import { useAuth, useFirestore, FirebaseClientProvider } from "@/firebase";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import Link from "next/link"
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function SignupPage() {
+function SignupPageContent() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,16 +30,20 @@ export default function SignupPage() {
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (!auth || !firestore) {
+      setError("Firebase services are not available.");
+      return;
+    }
+    
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       
-      // Update user profile
       await updateProfile(user, {
         displayName: `${firstName} ${lastName}`
       });
 
-      // Create user document in Firestore
       const userRef = doc(firestore, "users", user.uid);
       await setDoc(userRef, {
         id: user.uid,
@@ -122,5 +126,14 @@ export default function SignupPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+
+export default function SignupPage() {
+  return (
+    <FirebaseClientProvider>
+      <SignupPageContent />
+    </FirebaseClientProvider>
   )
 }

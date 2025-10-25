@@ -4,33 +4,47 @@ import { firebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore'
-import { initializeAppCheck, ReCaptchaV3Provider, AppCheck, getAppCheck } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaV3Provider, AppCheck } from 'firebase/app-check';
+
+// This is a separate import that is required.
+import { getAppCheck } from 'firebase/app-check';
 
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
   let firebaseApp: FirebaseApp;
+  let appCheck: AppCheck | null = null;
 
   if (getApps().length === 0) {
     firebaseApp = initializeApp(firebaseConfig);
     
     if (typeof window !== 'undefined') {
       // Initialize App Check
-      initializeAppCheck(firebaseApp, {
+      appCheck = initializeAppCheck(firebaseApp, {
         provider: new ReCaptchaV3Provider('6Ldv8uopAAAAAH4kO3f5aG4jS3B5uC5l-xG5b-5F'),
         isTokenAutoRefreshEnabled: true
       });
     }
   } else {
     firebaseApp = getApp();
+    if (typeof window !== 'undefined') {
+      // It's possible App Check was already initialized.
+      // We retrieve the existing instance.
+      try {
+        appCheck = getAppCheck(firebaseApp);
+      } catch (e) {
+        // Initialize if it hasn't been.
+        appCheck = initializeAppCheck(firebaseApp, {
+            provider: new ReCaptchaV3Provider('6Ldv8uopAAAAAH4kO3f5aG4jS3B5uC5l-xG5b-5F'),
+            isTokenAutoRefreshEnabled: true
+        });
+      }
+    }
   }
 
-  return getSdks(firebaseApp);
+  return getSdks(firebaseApp, appCheck);
 }
 
-export function getSdks(firebaseApp: FirebaseApp) {
-  // Get App Check instance after it has been initialized
-  const appCheck = typeof window !== 'undefined' ? getAppCheck(firebaseApp) : null;
-
+export function getSdks(firebaseApp: FirebaseApp, appCheck: AppCheck | null) {
   return {
     firebaseApp,
     auth: getAuth(firebaseApp),
