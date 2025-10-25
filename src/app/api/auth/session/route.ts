@@ -30,10 +30,9 @@ const initializeAdminApp = () => {
   });
 };
 
-initializeAdminApp();
-
 export async function POST(request: NextRequest) {
   try {
+    initializeAdminApp();
     const body = await request.json();
     const idToken = body.idToken;
 
