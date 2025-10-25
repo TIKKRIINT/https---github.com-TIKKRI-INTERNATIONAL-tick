@@ -16,9 +16,9 @@ const firebaseAdminConfig = {
 if (getApps().length === 0) {
   initializeApp({
     credential: cert({
-        projectId: firebaseAdminConfig.project_id!,
-        clientEmail: firebaseAdminConfig.client_email!,
-        privateKey: firebaseAdminConfig.private_key!,
+        project_id: firebaseAdminConfig.project_id!,
+        client_email: firebaseAdminConfig.client_email!,
+        private_key: firebaseAdminConfig.private_key!,
     })
   });
 }
