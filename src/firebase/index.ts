@@ -11,19 +11,10 @@ export function initializeFirebase() {
   let firebaseApp: FirebaseApp;
 
   if (getApps().length === 0) {
-    try {
-      // Attempt to initialize via Firebase App Hosting environment variables
-      firebaseApp = initializeApp({});
-    } catch (e) {
-      // Only warn in production because it's normal to use the firebaseConfig to initialize
-      // during development
-      if (process.env.NODE_ENV === "production") {
-        console.warn('Automatic initialization failed. Falling back to firebase config object.', e);
-      }
-      firebaseApp = initializeApp(firebaseConfig);
-    }
+    firebaseApp = initializeApp(firebaseConfig);
     
     if (typeof window !== 'undefined') {
+      // Initialize App Check
       initializeAppCheck(firebaseApp, {
         provider: new ReCaptchaV3Provider('6Ldv8uopAAAAAH4kO3f5aG4jS3B5uC5l-xG5b-5F'),
         isTokenAutoRefreshEnabled: true
@@ -37,6 +28,7 @@ export function initializeFirebase() {
 }
 
 export function getSdks(firebaseApp: FirebaseApp) {
+  // Get App Check instance after it has been initialized
   const appCheck = typeof window !== 'undefined' ? getAppCheck(firebaseApp) : null;
 
   return {
