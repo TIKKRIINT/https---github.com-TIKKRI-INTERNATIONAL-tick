@@ -10,21 +10,32 @@ import { config } from 'dotenv';
 
 config();
 
-const firebaseAdminConfig = {
-  project_id: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  client_email: process.env.FIREBASE_CLIENT_EMAIL,
-  private_key: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-};
+// Helper function to initialize Firebase Admin SDK safely.
+// It ensures initialization happens only once.
+const initializeAdminApp = () => {
+  if (getApps().length > 0) {
+    return getApp();
+  }
 
-if (getApps().length === 0) {
-  initializeApp({
+  const firebaseAdminConfig = {
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+    clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+    privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+  };
+  
+  if (!firebaseAdminConfig.projectId || !firebaseAdminConfig.clientEmail || !firebaseAdminConfig.privateKey) {
+    throw new Error('Firebase Admin SDK configuration is missing. Make sure environment variables are set.');
+  }
+
+  return initializeApp({
     credential: cert({
-        project_id: firebaseAdminConfig.project_id!,
-        client_email: firebaseAdminConfig.client_email!,
-        private_key: firebaseAdminConfig.private_key!,
+        project_id: firebaseAdminConfig.projectId,
+        client_email: firebaseAdminConfig.clientEmail,
+        private_key: firebaseAdminConfig.privateKey,
     })
   });
-}
+};
+
 
 const ProfileSchema = z.object({
   firstName: z.string().min(1, 'First name is required.'),
@@ -68,8 +79,11 @@ export async function updateProfile(
   }
 
   try {
-    const decodedToken = await getAuth().verifySessionCookie(sessionCookie, true);
+    // Initialize the app here, right before it's needed.
+    initializeAdminApp();
     const { firstName, lastName } = validatedFields.data;
+    
+    const decodedToken = await getAuth().verifySessionCookie(sessionCookie, true);
     const uid = decodedToken.uid;
 
     // Update Firebase Auth display name
