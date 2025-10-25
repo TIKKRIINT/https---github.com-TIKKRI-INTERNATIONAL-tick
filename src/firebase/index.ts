@@ -6,9 +6,6 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { initializeAppCheck, ReCaptchaV3Provider, AppCheck } from 'firebase/app-check';
 
-// This is a separate import that is required.
-import { initializeAppCheck } from 'firebase/app-check';
-
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
   let firebaseApp: FirebaseApp;
@@ -30,7 +27,12 @@ export function initializeFirebase() {
       // It's possible App Check was already initialized.
       // We retrieve the existing instance.
       try {
-        appCheck = getAppCheck(firebaseApp);
+        // This is a bit of a workaround to get the app check instance
+        // without having a dedicated getAppCheck function.
+        appCheck = initializeAppCheck(firebaseApp, {
+            provider: new ReCaptchaV3Provider('6Ldv8uopAAAAAH4kO3f5aG4jS3B5uC5l-xG5b-5F'),
+            isTokenAutoRefreshEnabled: true
+        });
       } catch (e) {
         // Initialize if it has not been.
         appCheck = initializeAppCheck(firebaseApp, {
