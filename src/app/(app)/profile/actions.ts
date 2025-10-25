@@ -3,7 +3,7 @@
 import { z } from 'zod';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
-import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { getApp, getApps, initializeApp, cert } from 'firebase-admin/app';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 
@@ -15,11 +15,11 @@ const firebaseAdminConfig = {
 
 if (getApps().length === 0) {
   initializeApp({
-    credential: {
+    credential: cert({
         projectId: firebaseAdminConfig.projectId!,
         clientEmail: firebaseAdminConfig.clientEmail!,
         privateKey: firebaseAdminConfig.privateKey!,
-    }
+    })
   });
 }
 
