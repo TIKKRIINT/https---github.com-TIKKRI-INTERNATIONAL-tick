@@ -11,6 +11,14 @@ export function initializeFirebase() {
   let firebaseApp: FirebaseApp;
   let appCheck: AppCheck | null = null;
 
+  // This is a special variable that Vite/Next.js makes available to client-side code.
+  // It's 'development' when running `next dev` and 'production' when running `next build`.
+  // It allows using a debug token for App Check in development.
+  if (process.env.NODE_ENV === 'development' && typeof window !== 'undefined') {
+    // @ts-ignore
+    window.FIREBASE_APPCHECK_DEBUG_TOKEN = '01234567-89AB-CDEF-0123-456789ABCDEF';
+  }
+
   if (getApps().length === 0) {
     firebaseApp = initializeApp(firebaseConfig);
     
