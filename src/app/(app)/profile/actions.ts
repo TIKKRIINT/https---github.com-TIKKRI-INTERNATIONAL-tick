@@ -6,6 +6,9 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { getApp, getApps, initializeApp, cert } from 'firebase-admin/app';
 import { cookies } from 'next/headers';
 import { revalidatePath } from 'next/cache';
+import { config } from 'dotenv';
+
+config();
 
 const firebaseAdminConfig = {
   project_id: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
