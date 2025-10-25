@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prod_1",
+      "description": "A placeholder image for a managed IT service offering.",
+      "imageUrl": "https://images.unsplash.com/photo-1742630394179-67539224abc0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW5hZ2VkJTIwSVR8ZW58MHx8fHwxNzYxNDAzNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "managed IT"
+    },
+    {
+      "id": "prod_2",
+      "description": "A placeholder image for a cloud solutions product.",
+      "imageUrl": "https://images.unsplash.com/photo-1642598998754-ed25da627dce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjbG91ZCUyMHNvbHV0aW9uc3xlbnwwfHx8fDE3NjE0MDM2MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cloud solutions"
+    },
+    {
+      "id": "prod_3",
+      "description": "A placeholder image for cybersecurity services.",
+      "imageUrl": "https://images.unsplash.com/photo-1704881986189-b8196f897ae4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjeWJlcnNlY3VyaXR5JTIwc2VydmljZXN8ZW58MHx8fHwxNzYxNDAzNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cybersecurity services"
+    },
+    {
+      "id": "prod_4",
+      "description": "A placeholder image for data backup and recovery services.",
+      "imageUrl": "https://images.unsplash.com/photo-1646226343350-1ee5021e342a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYXRhJTIwYmFja3VwfGVufDB8fHx8MTc2MTQwMzYwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data backup"
+    },
+    {
+      "id": "prod_5",
+      "description": "A placeholder image for custom software development.",
+      "imageUrl": "https://images.unsplash.com/photo-1631624215749-b10b3dd7bca7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDB8fHx8MTc2MTQwMzYwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "software development"
+    },
+    {
+      "id": "prod_6",
+      "description": "A placeholder image for VoIP phone systems.",
+      "imageUrl": "https://images.unsplash.com/photo-1598978655802-813b220e53ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxWb0lQJTIwcGhvbmV8ZW58MHx8fHwxNzYxNDAzNjA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "VoIP phone"
+    }
+  ]
 }
