@@ -41,8 +41,8 @@ const navItems = [
 ];
 
 const bottomNavItems = [
-  { href: '#', icon: Settings, label: 'Settings' },
-  { href: '#', icon: CircleHelp, label: 'Help' },
+  { href: '/settings', icon: Settings, label: 'Settings' },
+  { href: '/help', icon: CircleHelp, label: 'Help' },
 ];
 
 export function SideNav() {
