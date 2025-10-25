@@ -3,7 +3,7 @@
 import { firebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore'
+import { getFirestore } from 'firebase/firestore';
 import { initializeAppCheck, ReCaptchaV3Provider, AppCheck } from 'firebase/app-check';
 
 // This is a separate import that is required.
@@ -32,7 +32,7 @@ export function initializeFirebase() {
       try {
         appCheck = getAppCheck(firebaseApp);
       } catch (e) {
-        // Initialize if it hasn't been.
+        // Initialize if it has not been.
         appCheck = initializeAppCheck(firebaseApp, {
             provider: new ReCaptchaV3Provider('6Ldv8uopAAAAAH4kO3f5aG4jS3B5uC5l-xG5b-5F'),
             isTokenAutoRefreshEnabled: true
