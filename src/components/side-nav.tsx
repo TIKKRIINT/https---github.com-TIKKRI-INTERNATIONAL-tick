@@ -1,15 +1,6 @@
 'use client';
 
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarFooter,
-} from '@/components/ui/sidebar';
-import {
   Home,
   Briefcase,
   Users,
@@ -59,6 +50,7 @@ import {
 } from "@/components/ui/collapsible"
 import { navLinks } from '@/lib/nav-links';
 import React from 'react';
+import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter } from './ui/sidebar';
 
 
 export function SideNav() {
@@ -73,7 +65,9 @@ export function SideNav() {
   });
 
   const handleLogout = () => {
-    auth.signOut();
+    if (auth) {
+      auth.signOut();
+    }
     router.push('/login');
   }
 
@@ -97,24 +91,26 @@ export function SideNav() {
 
       if (item.children) {
         return (
-          <Collapsible key={index} open={openSections[item.label]} onOpenChange={() => toggleSection(item.label)}>
-            <CollapsibleTrigger asChild>
-              <SidebarMenuButton
-                className="justify-between w-full"
-                isActive={pathname.startsWith(item.basePath || item.href || '')}
-              >
-                <div className="flex items-center gap-2">
-                  <Icon className="h-5 w-5" />
-                  <span>{item.label}</span>
-                </div>
-                {openSections[item.label] ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-              </SidebarMenuButton>
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <SidebarMenu className="ml-4 mt-2">
-                {renderNavItems(item.children, true)}
-              </SidebarMenu>
-            </CollapsibleContent>
+          <Collapsible key={index} open={openSections[item.label] || false} onOpenChange={() => toggleSection(item.label)} asChild>
+            <SidebarMenuItem>
+              <CollapsibleTrigger asChild>
+                <SidebarMenuButton
+                  className="justify-between w-full"
+                  isActive={pathname.startsWith(item.basePath || item.href || '')}
+                >
+                  <div className="flex items-center gap-2">
+                    <Icon className="h-5 w-5" />
+                    <span>{item.label}</span>
+                  </div>
+                  {(openSections[item.label] || false) ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                </SidebarMenuButton>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenu className="ml-4 mt-2">
+                  {renderNavItems(item.children, true)}
+                </SidebarMenu>
+              </CollapsibleContent>
+            </SidebarMenuItem>
           </Collapsible>
         )
       }
@@ -172,10 +168,11 @@ export function SideNav() {
                 </div>
             </div>
          </div>
-        <div className="flex items-center justify-around p-2 border-t border-sidebar-border">
-          <Button variant="ghost" size="icon"><Bot className="h-5 w-5" /></Button>
+         <div className="flex items-center justify-between p-2 border-t border-sidebar-border">
           <Button variant="ghost" size="icon"><MessageCircle className="h-5 w-5" /></Button>
+          <Button variant="ghost" size="icon"><Folder className="h-5 w-5" /></Button>
           <Button variant="ghost" size="icon"><UsersRound className="h-5 w-5" /></Button>
+          <Button variant="ghost" size="icon" onClick={handleLogout}><LogOut className="h-5 w-5" /></Button>
         </div>
       </SidebarFooter>
     </Sidebar>
