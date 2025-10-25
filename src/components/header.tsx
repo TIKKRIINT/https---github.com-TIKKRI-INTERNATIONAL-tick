@@ -1,22 +1,4 @@
-import {
-  Bell,
-  Home,
-  LineChart,
-  Package,
-  Package2,
-  ShoppingCart,
-  Users,
-} from "lucide-react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+'use client';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,13 +8,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { SidebarTrigger } from "./ui/sidebar"
 import Image from "next/image"
-import Link from "next/link"
 import { Search } from "lucide-react"
+import { Button } from "./ui/button";
+import { useAuth } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { useUser } from "@/firebase/provider";
 
 export function Header() {
+  const auth = useAuth();
+  const { user } = useUser();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    auth.signOut();
+    router.push('/login');
+  }
   return (
     <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
         <SidebarTrigger className="md:hidden"/>
@@ -53,7 +45,7 @@ export function Header() {
             <Button variant="secondary" size="icon" className="rounded-full">
               <div className="relative h-10 w-10 overflow-hidden rounded-full">
                 <Image
-                    src="https://picsum.photos/seed/1/40/40"
+                    src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"}
                     alt="User Avatar"
                     layout="fill"
                     objectFit="cover"
@@ -69,7 +61,7 @@ export function Header() {
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Support</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>Logout</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </header>

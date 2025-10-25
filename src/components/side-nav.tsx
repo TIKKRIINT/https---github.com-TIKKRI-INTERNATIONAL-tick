@@ -21,6 +21,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Separator } from './ui/separator';
+import { useUser } from '@/firebase';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -32,6 +33,16 @@ const navItems = [
 
 export function SideNav() {
   const pathname = usePathname();
+  const { user } = useUser();
+
+  const getInitials = (name: string | null | undefined) => {
+    if (!name) return "JD";
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return names[0].charAt(0) + names[names.length - 1].charAt(0);
+    }
+    return name.charAt(0);
+  }
 
   return (
     <Sidebar>
@@ -47,7 +58,7 @@ export function SideNav() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === item.href}
+                isActive={pathname.startsWith(item.href)}
                 tooltip={item.label}
               >
                 <Link href={item.href}>
@@ -63,12 +74,12 @@ export function SideNav() {
       <SidebarFooter>
          <div className="flex items-center gap-3 p-2">
             <Avatar>
-                <AvatarImage src="https://picsum.photos/seed/1/40/40" alt="@shadcn" data-ai-hint="user avatar"/>
-                <AvatarFallback>JD</AvatarFallback>
+                <AvatarImage src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"} alt="User Avatar" data-ai-hint="user avatar"/>
+                <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-                <span className="font-semibold text-sm">John Doe</span>
-                <span className="text-xs text-muted-foreground">john.doe@example.com</span>
+                <span className="font-semibold text-sm">{user?.displayName ?? 'John Doe'}</span>
+                <span className="text-xs text-muted-foreground">{user?.email ?? 'john.doe@example.com'}</span>
             </div>
          </div>
       </SidebarFooter>
