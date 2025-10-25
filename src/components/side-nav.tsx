@@ -70,10 +70,12 @@ export function SideNav() {
     'CRM Visuals': true,
   });
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (auth) {
-      auth.signOut();
+      await auth.signOut();
     }
+    // Clear the session cookie
+    await fetch('/api/auth/session', { method: 'DELETE' });
     router.push('/login');
   }
 

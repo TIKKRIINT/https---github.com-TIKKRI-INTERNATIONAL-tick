@@ -16,6 +16,20 @@ import Link from "next/link"
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+async function setSessionCookie(idToken: string) {
+  const response = await fetch('/api/auth/session', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ idToken }),
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to set session cookie.');
+  }
+}
+
 function SignupPageContent() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -51,6 +65,9 @@ function SignupPageContent() {
         firstName: firstName,
         lastName: lastName,
       });
+
+      const idToken = await user.getIdToken();
+      await setSessionCookie(idToken);
 
       router.push('/dashboard');
     } catch (err: any) {
