@@ -20,9 +20,7 @@ import {
   RadioTower,
   File,
   Eye,
-  Bot,
-  MessageCircle,
-  UsersRound,
+  Settings,
 } from 'lucide-react';
 
 export const navLinks = [

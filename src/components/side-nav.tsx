@@ -4,30 +4,19 @@ import {
   Home,
   Briefcase,
   Users,
-  FileText,
-  Headset,
-  Package,
-  LineChart,
-  Settings,
-  CircleHelp,
-  LogOut,
-  AppWindow,
-  PlusCircle,
-  Search,
-  ChevronDown,
-  ChevronUp,
-  Folder,
-  BarChart,
+  Handshake,
+  Activity,
   Contact,
+  TrendingUp,
   Lightbulb,
-  FileBox,
-  MessageSquare,
+  FileText,
+  Mail,
+  Megaphone,
+  Package,
   Presentation,
   Warehouse,
   Truck,
   FilePlus,
-  Mail,
-  Megaphone,
   AtSign,
   RadioTower,
   File,
@@ -35,6 +24,14 @@ import {
   Bot,
   MessageCircle,
   UsersRound,
+  LogOut,
+  PlusCircle,
+  Search,
+  ChevronDown,
+  ChevronUp,
+  Folder,
+  BarChart,
+  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -52,6 +49,14 @@ import { navLinks } from '@/lib/nav-links';
 import React from 'react';
 import { Sidebar, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarFooter, SidebarGroup, SidebarGroupContent } from './ui/sidebar';
 import { ScrollArea } from './ui/scroll-area';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 
 export function SideNav() {
@@ -151,7 +156,7 @@ export function SideNav() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <ScrollArea className="flex-grow">
+        <ScrollArea className="h-full">
             <SidebarMenu>
               {renderNavItems(navLinks)}
             </SidebarMenu>
@@ -159,24 +164,43 @@ export function SideNav() {
       </SidebarContent>
       <SidebarFooter>
         <div className="p-2">
-            <div className="flex items-center justify-between p-2 rounded-lg hover:bg-sidebar-accent">
-                <div className="flex items-center gap-3">
-                    <Avatar className="h-8 w-8">
-                        <AvatarImage src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"} alt="User Avatar" data-ai-hint="user avatar"/>
-                        <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex flex-col">
-                        <span className="font-semibold text-sm">{user?.displayName ?? 'John Doe'}</span>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <div className="flex items-center justify-between p-2 rounded-lg hover:bg-sidebar-accent cursor-pointer">
+                    <div className="flex items-center gap-3">
+                        <Avatar className="h-8 w-8">
+                            <AvatarImage src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"} alt="User Avatar" data-ai-hint="user avatar"/>
+                            <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col">
+                            <span className="font-semibold text-sm">{user?.displayName ?? 'John Doe'}</span>
+                        </div>
                     </div>
                 </div>
-            </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">{user?.displayName}</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      {user?.email}
+                    </p>
+                  </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/profile">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Log out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
          </div>
-         <div className="flex items-center justify-between p-2 border-t border-sidebar-border">
-          <Button variant="ghost" size="icon"><MessageCircle className="h-5 w-5" /></Button>
-          <Button variant="ghost" size="icon"><Folder className="h-5 w-5" /></Button>
-          <Button variant="ghost" size="icon"><UsersRound className="h-5 w-5" /></Button>
-          <Button variant="ghost" size="icon" onClick={handleLogout}><LogOut className="h-5 w-5" /></Button>
-        </div>
       </SidebarFooter>
     </Sidebar>
   );
