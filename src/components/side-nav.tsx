@@ -80,7 +80,7 @@ export function SideNav() {
   const getInitials = (name: string | null | undefined) => {
     if (!name) return "U";
     const names = name.split(' ');
-    if (names.length > 1) {
+    if (names.length > 1 && names[1]) {
       return names[0].charAt(0) + names[names.length - 1].charAt(0);
     }
     return name.charAt(0);
@@ -169,11 +169,11 @@ export function SideNav() {
                 <div className="flex items-center justify-between p-2 rounded-lg hover:bg-sidebar-accent cursor-pointer">
                     <div className="flex items-center gap-3">
                         <Avatar className="h-8 w-8">
-                            <AvatarImage src={user?.photoURL ?? "https://picsum.photos/seed/1/40/40"} alt="User Avatar" data-ai-hint="user avatar"/>
+                            <AvatarImage src={user?.photoURL ?? undefined} alt="User Avatar" />
                             <AvatarFallback>{getInitials(user?.displayName)}</AvatarFallback>
                         </Avatar>
                         <div className="flex flex-col">
-                            <span className="font-semibold text-sm">{user?.displayName ?? 'John Doe'}</span>
+                            <span className="font-semibold text-sm">{user?.displayName ?? 'User'}</span>
                         </div>
                     </div>
                 </div>

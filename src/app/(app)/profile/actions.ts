@@ -44,6 +44,8 @@ export async function updateProfile(
   const sessionCookie = cookies().get('__session')?.value || '';
 
   if (!sessionCookie) {
+    // This is an unlikely case if the user is on the profile page,
+    // but it's good practice to check.
     return {
       message: 'Not authenticated.',
       errors: { _form: ['You must be logged in to update your profile.'] },
@@ -79,6 +81,7 @@ export async function updateProfile(
       lastName,
     });
     
+    // Revalidate paths to reflect changes immediately
     revalidatePath('/(app)/profile', 'page');
     revalidatePath('/(app)/layout', 'layout');
 
