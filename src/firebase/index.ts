@@ -18,6 +18,12 @@ export function initializeFirebase() {
   }
 
   if (typeof window !== 'undefined') {
+    // This is the correct way to enable debug mode for App Check locally.
+    // It must be set on the window object BEFORE initializeAppCheck is called.
+    if (process.env.NODE_ENV === 'development') {
+      (window as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    }
+
     // Initialize App Check
     appCheck = initializeAppCheck(firebaseApp, {
       // TODO: Replace with your reCAPTCHA v3 site key from the Firebase console.
